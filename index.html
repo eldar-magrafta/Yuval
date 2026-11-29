@@ -23,7 +23,7 @@
 <link rel="preload" href="media/intro/dot.png" as="image" fetchpriority="high">
 <link rel="preload" href="fonts/FbReading-Black.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="fonts/gladiaclm-bold-webfont.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=40">
+<link rel="stylesheet" href="css/style.css?v=41">
 <link rel="icon" type="image/png" sizes="144x144" href="favicon-144.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <!-- Skip the intro curtain instantly on repeat visits (before paint, so no flash).
@@ -86,16 +86,6 @@ Promise.all(imgs.map(function(i){return i.decode?i.decode().catch(function(){}):
       <canvas class="hero-bg-video" data-alpha-video="media/yuval-no-bg-stacked.mp4" style="height:auto;flex-shrink:0"></canvas>
     </div>
   </section>
-
-  <!-- Scrolling orange band (decorative; words are the services from services.html) -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>קריאייטיב</span><span>תסריט</span><span>בימוי</span><span>קופירייטינג</span><span>הפקה</span>
-      <span>קריאייטיב</span><span>תסריט</span><span>בימוי</span><span>קופירייטינג</span><span>הפקה</span>
-      <span>קריאייטיב</span><span>תסריט</span><span>בימוי</span><span>קופירייטינג</span><span>הפקה</span>
-      <span>קריאייטיב</span><span>תסריט</span><span>בימוי</span><span>קופירייטינג</span><span>הפקה</span>
-    </div>
-  </div>
 
   <!-- ===================== VIDEO GRID ===================== -->
   <!-- Each tile's clip is matched to the cell's own proportions:
