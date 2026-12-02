@@ -599,6 +599,60 @@
   }
 
   // ---------------------------------------------------------
+  // Footer phone number - instead of dialling straight away, a
+  // small card pops up above it with two choices: call, or open
+  // a WhatsApp chat. Built here (not in the HTML) so every page's
+  // footer gets it from this one shared script.
+  // ---------------------------------------------------------
+  function initPhoneChoice() {
+    var links = document.querySelectorAll('.contact .links a[href^="tel:"]');
+    if (!links.length) return;
+
+    Array.prototype.forEach.call(links, function (a) {
+      var digits = a.getAttribute('href').replace(/\D/g, '');          // 0524748456
+      var intl = '972' + digits.replace(/^0/, '');                      // 972524748456
+
+      var wrap = document.createElement('span');
+      wrap.className = 'phone-choice';
+      a.parentNode.insertBefore(wrap, a);
+      wrap.appendChild(a);
+      a.setAttribute('aria-haspopup', 'true');
+      a.setAttribute('aria-expanded', 'false');
+
+      var menu = document.createElement('span');
+      menu.className = 'phone-menu';
+      menu.setAttribute('role', 'menu');
+      menu.innerHTML =
+        '<a role="menuitem" href="tel:' + digits + '">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+          'שיחה</a>' +
+        '<a role="menuitem" href="https://wa.me/' + intl + '" target="_blank" rel="noopener">' +
+          '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.6.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.9-.4-1.8-1-2.6-1.7-.7-.7-1.3-1.5-1.8-2.4-.1-.3 0-.4.1-.6.2-.2.7-.8.9-1 .1-.2.1-.4 0-.6-.1-.2-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.7.7-1 1.5-1 2.5.1 1.2.6 2.4 1.4 3.5 1.6 2.1 3.6 3.7 6 4.6.6.2 1.1.3 1.7.4.7.1 1.4-.1 2-.5.5-.4.9-1 1-1.6l.1-.5c0-.2-.1-.3-.3-.4z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.4c1.4.8 3.1 1.2 4.8 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3.1.8.8-3-.2-.3c-.9-1.4-1.3-3-1.3-4.5 0-4.6 3.8-8.4 8.4-8.4s8.4 3.8 8.4 8.4-3.7 8.4-8.3 8.4z"/></svg>' +
+          'וואטסאפ</a>';
+      wrap.appendChild(menu);
+
+      function setOpen(open) {
+        wrap.classList.toggle('open', open);
+        a.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        setOpen(!wrap.classList.contains('open'));
+      });
+      // Picking an option closes the card.
+      menu.addEventListener('click', function () { setOpen(false); });
+      // Clicking anywhere else, or pressing Escape, closes it too.
+      document.addEventListener('click', function (e) {
+        if (!wrap.contains(e.target)) setOpen(false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && wrap.classList.contains('open')) { setOpen(false); a.focus(); }
+      });
+    });
+  }
+
+  // ---------------------------------------------------------
   // Grain overlay - a still film-grain texture over everything.
   // ---------------------------------------------------------
   function initGrainOverlay() {
@@ -753,6 +807,7 @@
     initScrollReveals();
     initStickyHeader();
     initPageTransitions();
+    initPhoneChoice();
     initGrainOverlay();
     initPageFrame();
     initContactEyes();
