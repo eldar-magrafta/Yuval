@@ -633,17 +633,23 @@
 
       // The card is centred over the number, but on a narrow phone the
       // number can sit near the screen edge, pushing half the card off
-      // screen. Measure it (it's laid out even while hidden) and nudge it
+      // screen. Work out where the centred card WOULD sit and nudge it
       // sideways just enough to fit; the CSS moves the arrow back the
       // other way so it still points at the number.
+      // Deliberately NOT measuring the card itself: its position animates
+      // (.25s), so right after a re-open it's still mid-slide at the old
+      // nudged spot and would wrongly look like it fits. The number's box
+      // and the card's width (offsetWidth ignores transforms) never move.
       function keepOnScreen() {
         var gap = 12;
         var vw = document.documentElement.clientWidth;
-        menu.style.setProperty('--shift', '0px');
-        var r = menu.getBoundingClientRect();
+        var a0 = wrap.getBoundingClientRect();
+        var w = menu.offsetWidth;
+        var left = a0.left + a0.width / 2 - w / 2;   // centred position
+        var right = left + w;
         var shift = 0;
-        if (r.right > vw - gap) shift = (vw - gap) - r.right;   // too far right: move left
-        if (r.left + shift < gap) shift = gap - r.left;          // too far left: move right
+        if (right > vw - gap) shift = (vw - gap) - right;   // too far right: move left
+        if (left + shift < gap) shift = gap - left;          // too far left: move right
         menu.style.setProperty('--shift', shift + 'px');
       }
 
