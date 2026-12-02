@@ -631,7 +631,24 @@
           'וואטסאפ</a>';
       wrap.appendChild(menu);
 
+      // The card is centred over the number, but on a narrow phone the
+      // number can sit near the screen edge, pushing half the card off
+      // screen. Measure it (it's laid out even while hidden) and nudge it
+      // sideways just enough to fit; the CSS moves the arrow back the
+      // other way so it still points at the number.
+      function keepOnScreen() {
+        var gap = 12;
+        var vw = document.documentElement.clientWidth;
+        menu.style.setProperty('--shift', '0px');
+        var r = menu.getBoundingClientRect();
+        var shift = 0;
+        if (r.right > vw - gap) shift = (vw - gap) - r.right;   // too far right: move left
+        if (r.left + shift < gap) shift = gap - r.left;          // too far left: move right
+        menu.style.setProperty('--shift', shift + 'px');
+      }
+
       function setOpen(open) {
+        if (open) keepOnScreen();
         wrap.classList.toggle('open', open);
         a.setAttribute('aria-expanded', open ? 'true' : 'false');
       }

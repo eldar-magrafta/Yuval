@@ -815,12 +815,12 @@ html.intro-wait .role > p,html.intro-wait .video-tile{animation-play-state:pause
 
 /* ===== footer phone number -> "call / WhatsApp" choice card (built by initPhoneChoice in anim.js) ===== */
 .phone-choice{position:relative;display:inline-flex}
-.phone-menu{position:absolute;bottom:calc(100% + 10px);right:50%;transform:translate(50%,6px);
+.phone-menu{position:absolute;bottom:calc(100% + 10px);right:50%;transform:translate(calc(50% + var(--shift,0px)),6px);
   display:flex;gap:6px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;
   box-shadow:0 10px 30px rgba(26,22,18,.14);white-space:nowrap;z-index:20;
   opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s var(--ease-lux),transform .25s var(--ease-lux),visibility 0s .25s}
-.phone-choice.open .phone-menu{opacity:1;visibility:visible;pointer-events:auto;transform:translate(50%,0);transition-delay:0s}
-.phone-menu::after{content:"";position:absolute;top:100%;right:50%;transform:translateX(50%);border:7px solid transparent;border-top-color:var(--surface)}
+.phone-choice.open .phone-menu{opacity:1;visibility:visible;pointer-events:auto;transform:translate(calc(50% + var(--shift,0px)),0);transition-delay:0s}
+.phone-menu::after{content:"";position:absolute;top:100%;right:calc(50% + var(--shift,0px));transform:translateX(50%);border:7px solid transparent;border-top-color:var(--surface)}
 .links .phone-menu a{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:10px;font-size:15px;letter-spacing:.02em;color:#211e1b}
 .links .phone-menu a::after{display:none}
 .links .phone-menu a:hover,.links .phone-menu a:focus-visible{background:var(--bg2);color:var(--acc)}
