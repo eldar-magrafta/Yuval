@@ -116,31 +116,31 @@ header .btn{padding:.72rem 1.45rem;font-size:.86rem}
   content:"";position:absolute;left:50%;top:50%;width:min(900px,90vw);height:70%;translate:-50% -50%;pointer-events:none;
   background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));
 }
-.reel-track{--w:clamp(180px,20vw,280px);position:relative;direction:ltr;height:calc(var(--w)*16/9 + 1.5rem)}
+.reel-track{--w:clamp(180px,20vw,280px);position:relative;direction:ltr;touch-action:pan-y;height:calc(var(--w)*16/9 + 1.5rem)}
 .reel-card{
   position:absolute;top:.75rem;left:50%;width:var(--w);aspect-ratio:9/16;margin-left:calc(var(--w)/-2);
-  border-radius:20px;overflow:hidden;background:var(--sand);border:0;
+  /* every card has the phone-frame border, see-through except on the middle one: fading a colour is cheap,
+     growing a border is not (it re-lays-out the card on every frame) */
+  border-radius:40px;overflow:hidden;background:var(--sand);border:8px solid transparent;background-clip:padding-box;
   transform:translateX(calc(var(--w)*var(--x,0))) scale(var(--s,1));opacity:var(--o,1);z-index:var(--z,1);
-  filter:saturate(var(--sat,1)) brightness(var(--br,1));
-  transition:transform 1.1s var(--ease),opacity 1.1s var(--ease),filter 1.1s var(--ease),border-color 1.1s,border-width .6s,border-radius 1.1s var(--ease),box-shadow 1.1s var(--ease);
+  transition:transform 1.1s var(--ease),opacity 1.1s var(--ease),border-color .6s;will-change:transform,opacity;
   box-shadow:0 30px 50px -36px rgba(0,0,0,.45);
 }
 .reel-card.jump{transition:none}
 .reel-card[data-p="0"]{
   --x:0;--s:1;--o:1;--z:3;
-  border:8px solid var(--ink);border-radius:40px;
+  border-color:var(--ink);
   box-shadow:0 0 0 1px rgba(0,0,0,.35),0 60px 90px -45px rgba(0,0,0,.6),0 20px 40px -30px rgba(0,0,0,.35);
 }
-.reel-card[data-p="-1"]{--x:-.9;--s:.7;--o:1;--z:2;--sat:.82;--br:.97}
-.reel-card[data-p="1"]{--x:.9;--s:.7;--o:1;--z:2;--sat:.82;--br:.97}
-.reel-card[data-p="-2"]{--x:-1.56;--s:.52;--o:.55;--z:1;--sat:.6;--br:.98}
-.reel-card[data-p="2"]{--x:1.56;--s:.52;--o:.55;--z:1;--sat:.6;--br:.98}
+.reel-card[data-p="-1"]{--x:-.9;--s:.7;--o:1;--z:2}
+.reel-card[data-p="1"]{--x:.9;--s:.7;--o:1;--z:2}
+.reel-card[data-p="-2"]{--x:-1.56;--s:.52;--o:.55;--z:1}
+.reel-card[data-p="2"]{--x:1.56;--s:.52;--o:.55;--z:1}
 /* cards further out than 2 places wait hidden behind the ring until it rotates them in */
 .reel-card[data-p="-3"]{--x:-1.9;--s:.4;--o:0;--z:0;pointer-events:none}
 .reel-card[data-p="3"]{--x:1.9;--s:.4;--o:0;--z:0;pointer-events:none}
 .reel-card[data-p="-4"]{--x:-1.9;--s:.4;--o:0;--z:0;pointer-events:none}
 .reel-card[data-p="4"]{--x:1.9;--s:.4;--o:0;--z:0;pointer-events:none}
-.reel-card:not([data-p="0"]):hover{--sat:1;--br:1}
 .reel-card::before{ /* phone notch */
   content:"";position:absolute;top:9px;left:50%;translate:-50% 0;width:30%;height:15px;border-radius:99px;background:var(--ink);z-index:3;
   opacity:0;transition:opacity .9s var(--ease);
@@ -158,7 +158,7 @@ header .btn{padding:.72rem 1.45rem;font-size:.86rem}
 .reel-card.is-video{cursor:pointer}
 .reel-card .play{
   position:absolute;z-index:4;bottom:1rem;right:1rem;width:42px;height:42px;border-radius:50%;cursor:pointer;color:#fff;
-  display:grid;place-items:center;background:rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  display:grid;place-items:center;background:rgba(0,0,0,.38);   /* plain see-through dark: a blur here is redrawn on every video frame */
   border:1px solid rgba(255,255,255,.4);transition:background .4s,border-color .4s,color .4s,opacity .6s,transform .5s var(--ease);
 }
 .reel-card .play:hover{transform:scale(1.08)}
@@ -362,7 +362,7 @@ footer{padding:clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);border-top:var(--st
   .reel-card{
     top:50%;margin-top:calc(var(--w)*16/9/-2);border-radius:16px;border:0;
     transform:perspective(1100px) translateX(calc(var(--w)*var(--x,0))) scale(var(--s,1)) rotateY(var(--ry,0deg));
-    box-shadow:0 26px 40px -30px rgba(0,0,0,.5);--sat:1;--br:1;
+    box-shadow:0 26px 40px -30px rgba(0,0,0,.5);
   }
   .reel-card[data-p="0"]{--x:0;--s:1;--ry:0deg;--o:1;--z:4;border:0;border-radius:16px;box-shadow:0 30px 50px -30px rgba(0,0,0,.55)}
   .reel-card[data-p="-1"]{--x:-1.14;--s:1.12;--ry:10deg;--o:1;--z:3}
@@ -401,6 +401,8 @@ footer{padding:clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);border-top:var(--st
   .pillar:nth-child(n+3){border-top:1.5px solid var(--ink)}
 }
 @media (max-width:900px){
+  /* phones/tablets: the frosted-glass header is redrawn over the playing videos while scrolling - use plain white instead */
+  header.scrolled{background:rgba(255,255,255,.97);backdrop-filter:none;-webkit-backdrop-filter:none}
   .proof-grid{grid-template-columns:1fr}
   /* about: name + role on the right, portrait beside them on the left, the rest of the text full width below */
   .about .wrap{grid-template-columns:minmax(0,1fr) minmax(0,44%);gap:0 clamp(1rem,4vw,2.5rem)}
@@ -451,7 +453,7 @@ footer{padding:clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);border-top:var(--st
   .shoot a{font-size:.8rem}
   .nope-vid{width:36vw;margin-inline-end:0}
   .reel-track{--w:46vw}
-  .reel-card[data-p="0"]{border-width:6px;border-radius:30px}
+  .reel-card{border-width:6px;border-radius:30px}
   .reel-card[data-p="-1"]{--x:-.86;--s:.66}
   .reel-card[data-p="1"]{--x:.86;--s:.66}
   .reel-card[data-p="-2"],.reel-card[data-p="2"]{--o:0}
@@ -700,82 +702,120 @@ fbq('track', 'PageView');
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
 (() => {
-  // carousel: every video card in the HTML sits on a ring; only the one in the phone frame (p=0) plays.
-  // 5 are visible (p = -2..2); any extra cards wait hidden behind the ring (p = -3, 3, ...).
+  // ---------- video carousel ----------
+  // Every .reel-card sits on a ring; only the one in the middle (p=0) plays.
+  // To keep phones smooth, only TWO videos are ever connected to their file: the one playing and the next in line.
+  // All the others show just their still image (the card background), so they download nothing.
   // To add a video, just add another .reel-card in the HTML - no change needed here.
+  const reel = document.getElementById('reel');
   const track = document.getElementById('reelTrack');
   const cards = [...track.children];
   const vids = cards.map(c => c.querySelector('video'));
+  const N = cards.length, half = Math.floor(N / 2);
+  const PLAY_SECONDS = 7;       // how long each video plays (muted) before the next one comes in
+  const READY_GRACE = 4000;     // after that, wait up to this many ms for the next video to be ready to play
+  const STUCK_MS = 10000;       // a video that makes no progress for this long is skipped
+  let active = 0, soundOn = false, inView = false, started = false, dueAt = 0, timer;
+
   vids.forEach((v, i) => {
-    v.autoplay = false; v.muted = true; v.preload = 'none'; v.loop = true;
+    v.dataset.src = v.getAttribute('src');
+    v.autoplay = false; v.muted = true; v.loop = true; v.preload = 'auto';
     cards[i].style.backgroundImage = `url("${v.poster}")`;
   });
-  const PLAY_SECONDS = 3;        // how long each video plays before the next one comes in
-  const MAX_WAIT = 10000;        // a video that cannot start (very slow network) is skipped after this many ms
-  let active = 0, soundOn = false, started = false, timer;
-  const N = cards.length, half = Math.floor(N / 2);
-  const desktop = matchMedia('(min-width:901px)');
-  const advance = to => { active = ((to % N) + N) % N; layout(); };
-  const nextIn = ms => { clearTimeout(timer); timer = setTimeout(() => advance(active + 1), ms); };
+  const ringPos = i => ((i - active + N + half) % N) - half;
+  const attach = i => { const v = vids[i]; if (!v.getAttribute('src')) v.src = v.dataset.src; };
+  const detach = i => {             // disconnect the file = stop downloading it (the card keeps its still image)
+    const v = vids[i];
+    cards[i].classList.remove('live'); delete v.dataset.warm;
+    if (v.getAttribute('src')) { v.pause(); v.removeAttribute('src'); v.load(); }
+  };
+  // skip ahead if the playing video gets stuck (only while the carousel is on screen)
+  const watchdog = ms => { clearTimeout(timer); timer = setTimeout(() => { if (inView && !document.hidden) advance(active + 1); }, ms); };
+  const setSoundIcon = () => cards.forEach((c, i) => c.classList.toggle('unmuted', i === active && soundOn));
 
   const playActive = () => {
+    if (!inView || document.hidden) return;
     const i = active, v = vids[i];
+    v.muted = !soundOn;
     v.play().catch(err => {
       if (i !== active || err.name !== 'NotAllowedError') return;
-      if (!v.muted) {            // iPhone refuses to start a video with sound by itself -> play it muted instead
-        soundOn = false; v.muted = true; cards[i].classList.remove('unmuted'); playActive();
-      } else nextIn(PLAY_SECONDS * 1000);   // autoplay is off (e.g. Low Power Mode): show the still images in turn
+      if (!v.muted) {               // the browser refused sound without a fresh tap: play muted and show the muted icon
+        soundOn = false; setSoundIcon(); playActive();
+      } else watchdog(PLAY_SECONDS * 1000);   // videos may not start by themselves (e.g. iPhone Low Power Mode): show the still images in turn
     });
   };
-  // iPhone ignores "preload", so load the next video by playing it for a moment, muted, behind its still image
+  // iPhone ignores "preload", so it would only start downloading the next video when its turn comes.
+  // Instead, play it for a moment (muted, hidden behind its still image) and pause it again - once per turn.
   const warmUp = i => {
     const v = vids[i];
-    if (v.readyState >= 3) return;
-    v.muted = true;
+    if (v.dataset.warm || v.readyState >= 3) return;
+    v.dataset.warm = 1; v.muted = true;
     v.play().then(() => { if (i !== active) v.pause(); }).catch(() => {});
   };
   const layout = () => {
-    started = false;
+    started = false; dueAt = 0;
+    const next = (active + 1) % N;
     cards.forEach((c, i) => {
-      const p = ((i - active + N + half) % N) - half, v = vids[i];
-      // the files are big: fully download only the playing video and the next one in line,
-      // and fetch just the basics for the other visible cards (all 7 are visible on desktop)
-      if (p === 0 || p === 1) v.preload = 'auto';
-      else if (v.preload === 'none' && Math.abs(p) <= (desktop.matches ? 3 : 2)) v.preload = 'metadata';
-      const prev = c.dataset.p;
-      if (prev !== undefined && Math.abs(p - +prev) > 2) {
+      const p = ringPos(i), prev = c.dataset.p;
+      if (prev !== undefined && Math.abs(p - +prev) > 2) {   // wrapping from one end of the ring to the other: no slide
         c.classList.add('jump');
         requestAnimationFrame(() => requestAnimationFrame(() => c.classList.remove('jump')));
       }
       c.dataset.p = p;
-      if (p === 0) { v.muted = !soundOn; v.currentTime = 0; }
-      else { v.pause(); v.muted = true; if (Math.abs(p) > 1) c.classList.remove('live'); }
-      c.classList.toggle('unmuted', p === 0 && soundOn);
+      if (i === active || i === next) attach(i); else detach(i);
+      if (i !== active) { vids[i].pause(); vids[i].muted = true; }
     });
-    nextIn(MAX_WAIT);
+    setSoundIcon();
+    if (vids[active].currentTime) vids[active].currentTime = 0;
+    watchdog(STUCK_MS);
     playActive();
-    const i = active;            // this video is stuck? get the next one ready meanwhile
-    setTimeout(() => { if (i === active && !started) warmUp((i + 1) % N); }, 4000);
   };
-  // move on by the video's own clock, so loading time never eats into its 3 seconds
+  const advance = to => { active = ((to % N) + N) % N; layout(); };
+
+  // move on by the video's own clock, so loading time never eats into its turn
   vids.forEach((v, i) => v.addEventListener('timeupdate', () => {
-    if (i !== active || v.paused || v.currentTime === 0) return;
-    if (!started) { started = true; cards[i].classList.add('live'); nextIn(MAX_WAIT); warmUp((i + 1) % N); }
-    if (v.currentTime >= PLAY_SECONDS) advance(active + 1);
+    if (i !== active || v.paused || !v.currentTime) return;
+    watchdog(STUCK_MS);                                 // it is moving - reset the "stuck" timer
+    if (!started) { started = true; cards[i].classList.add('live'); }
+    if (v.currentTime >= 2) warmUp((i + 1) % N);       // get the next one ready once this one is safely running
+    if (soundOn || v.currentTime < PLAY_SECONDS) return; // sound on = the visitor is watching this one: it stays
+    if (!dueAt) dueAt = performance.now();
+    if (vids[(i + 1) % N].readyState >= 3 || performance.now() - dueAt > READY_GRACE) advance(active + 1);
   }));
-  // phones pause videos when you leave the page: continue when you come back
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) { nextIn(MAX_WAIT); playActive(); } });
+
+  // only run while the carousel is on screen and the tab is open
+  new IntersectionObserver(([en]) => {
+    inView = en.isIntersecting;
+    if (inView) { watchdog(STUCK_MS); playActive(); }
+    else { clearTimeout(timer); vids.forEach(v => v.pause()); }
+  }, {threshold:.15}).observe(reel);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { clearTimeout(timer); vids.forEach(v => v.pause()); }
+    else if (inView) { watchdog(STUCK_MS); playActive(); }
+  });
   layout();
 
-  // click the centered video -> toggle sound; click a side video -> bring it into the frame
+  // tap the middle video -> sound on/off; tap a side video -> bring it to the middle
+  let swiped = false;
   track.addEventListener('click', e => {
+    if (swiped) { swiped = false; return; }
     const card = e.target.closest('.reel-card');
     if (!card) return;
     const i = cards.indexOf(card);
     if (i === active) {
-      soundOn = !soundOn; vids[i].muted = !soundOn; card.classList.toggle('unmuted', soundOn);
+      soundOn = !soundOn; vids[i].muted = !soundOn; setSoundIcon();
+      if (vids[i].paused) playActive();               // e.g. it could not start by itself: this tap starts it
     } else advance(i);
   });
+  // phones: swipe left/right to move between videos
+  let sx = 0, sy = 0;
+  track.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
+  track.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.2) return;   // a tap or a vertical scroll, not a swipe
+    swiped = true; setTimeout(() => { swiped = false; }, 400);
+    advance(active + (dx < 0 ? 1 : -1));
+  }, {passive:true});
 
   // header style on scroll
   const header = document.getElementById('top');
