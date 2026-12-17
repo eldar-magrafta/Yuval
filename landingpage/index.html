@@ -147,6 +147,11 @@ header .btn{padding:.72rem 1.45rem;font-size:.86rem}
 .reel-card:not([data-p="0"]) .play{opacity:0;pointer-events:none}
 .reel-card img,.reel-card video{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
 .reel-card:hover video{transform:scale(1.04)}
+/* the still image is the card's own background (set in the script); the video only fades in once it is really playing,
+   so a video that is slow to start shows its picture and never an empty grey card */
+.reel-card{background-size:cover;background-position:center}
+.reel-card video{opacity:0;transition:opacity .25s,transform 1.6s var(--ease)}
+.reel-card.live video{opacity:1}
 .reel-card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.42),transparent 38%)}
 .reel-card.is-video{cursor:pointer}
 .reel-card .play{
@@ -695,34 +700,66 @@ fbq('track', 'PageView');
   const track = document.getElementById('reelTrack');
   const cards = [...track.children];
   const vids = cards.map(c => c.querySelector('video'));
-  vids.forEach(v => { v.autoplay = false; v.muted = true; v.preload = 'none'; });
-  let active = 0, soundOn = false;
+  vids.forEach((v, i) => {
+    v.autoplay = false; v.muted = true; v.preload = 'none'; v.loop = true;
+    cards[i].style.backgroundImage = `url("${v.poster}")`;
+  });
+  const PLAY_SECONDS = 3;        // how long each video plays before the next one comes in
+  const MAX_WAIT = 10000;        // a video that cannot start (very slow network) is skipped after this many ms
+  let active = 0, soundOn = false, started = false, timer;
   const N = cards.length, half = Math.floor(N / 2);
   const desktop = matchMedia('(min-width:901px)');
-  const layout = () => cards.forEach((c, i) => {
-    let p = ((i - active + N + half) % N) - half;
-    // the files are big: fully download only the playing video and the next one in line,
-    // fetch just a preview frame for the other visible cards, and nothing for the hidden ones
-    // (on desktop all 7 are visible on the curve, so all of them get a preview frame)
-    const visible = Math.abs(p) <= (desktop.matches ? 3 : 2);
-    vids[i].preload = (p === 0 || p === 1) ? 'auto' : visible ? 'metadata' : 'none';
-    const prev = c.dataset.p;
-    if (prev !== undefined && Math.abs(p - +prev) > 2) {
-      c.classList.add('jump');
-      requestAnimationFrame(() => requestAnimationFrame(() => c.classList.remove('jump')));
-    }
-    c.dataset.p = p;
+  const advance = to => { active = ((to % N) + N) % N; layout(); };
+  const nextIn = ms => { clearTimeout(timer); timer = setTimeout(() => advance(active + 1), ms); };
+
+  const playActive = () => {
+    const i = active, v = vids[i];
+    v.play().catch(err => {
+      if (i !== active || err.name !== 'NotAllowedError') return;
+      if (!v.muted) {            // iPhone refuses to start a video with sound by itself -> play it muted instead
+        soundOn = false; v.muted = true; cards[i].classList.remove('unmuted'); playActive();
+      } else nextIn(PLAY_SECONDS * 1000);   // autoplay is off (e.g. Low Power Mode): show the still images in turn
+    });
+  };
+  // iPhone ignores "preload", so load the next video by playing it for a moment, muted, behind its still image
+  const warmUp = i => {
     const v = vids[i];
-    if (p === 0) {
-      v.muted = !soundOn; v.currentTime = 0; v.play().catch(() => {});
-    } else { v.pause(); v.muted = true; }
-    c.classList.toggle('unmuted', p === 0 && soundOn);
-  });
-  let timer;
-  const schedule = () => { clearTimeout(timer); timer = setTimeout(() => advance(active + 1), 3000); };
-  const advance = to => { active = ((to % N) + N) % N; layout(); schedule(); };
-  vids.forEach(v => v.loop = true);
-  layout(); schedule();
+    if (v.readyState >= 3) return;
+    v.muted = true;
+    v.play().then(() => { if (i !== active) v.pause(); }).catch(() => {});
+  };
+  const layout = () => {
+    started = false;
+    cards.forEach((c, i) => {
+      const p = ((i - active + N + half) % N) - half, v = vids[i];
+      // the files are big: fully download only the playing video and the next one in line,
+      // and fetch just the basics for the other visible cards (all 7 are visible on desktop)
+      if (p === 0 || p === 1) v.preload = 'auto';
+      else if (v.preload === 'none' && Math.abs(p) <= (desktop.matches ? 3 : 2)) v.preload = 'metadata';
+      const prev = c.dataset.p;
+      if (prev !== undefined && Math.abs(p - +prev) > 2) {
+        c.classList.add('jump');
+        requestAnimationFrame(() => requestAnimationFrame(() => c.classList.remove('jump')));
+      }
+      c.dataset.p = p;
+      if (p === 0) { v.muted = !soundOn; v.currentTime = 0; }
+      else { v.pause(); v.muted = true; if (Math.abs(p) > 1) c.classList.remove('live'); }
+      c.classList.toggle('unmuted', p === 0 && soundOn);
+    });
+    nextIn(MAX_WAIT);
+    playActive();
+    const i = active;            // this video is stuck? get the next one ready meanwhile
+    setTimeout(() => { if (i === active && !started) warmUp((i + 1) % N); }, 4000);
+  };
+  // move on by the video's own clock, so loading time never eats into its 3 seconds
+  vids.forEach((v, i) => v.addEventListener('timeupdate', () => {
+    if (i !== active || v.paused || v.currentTime === 0) return;
+    if (!started) { started = true; cards[i].classList.add('live'); nextIn(MAX_WAIT); warmUp((i + 1) % N); }
+    if (v.currentTime >= PLAY_SECONDS) advance(active + 1);
+  }));
+  // phones pause videos when you leave the page: continue when you come back
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { nextIn(MAX_WAIT); playActive(); } });
+  layout();
 
   // click the centered video -> toggle sound; click a side video -> bring it into the frame
   track.addEventListener('click', e => {
