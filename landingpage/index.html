@@ -7,7 +7,7 @@
 <meta name="description" content="היצירה מלאכותית, הבינה אנושית. פרסומות ותוכן מבוססי AI לעסקים וחברות עם חוש הומור.">
 <meta property="og:title" content="THE IDEA GIRL. | היצירה מלאכותית, הבינה אנושית.">
 <meta property="og:description" content="פרסומות ותוכן מבוססי AI לעסקים וחברות עם חוש הומור">
-<meta property="og:image" content="assets/yuval.jpg">
+<meta property="og:image" content="https://theideagirl.studio/landingpage/assets/yuval.jpg">  <!-- must be a full address: WhatsApp/Facebook ignore short paths -->
 <link rel="icon" type="image/png" sizes="144x144" href="assets/favicon-144.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -824,20 +824,10 @@ fbq('track', 'PageView');
   };
   addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
-  // reveal on scroll + counters
-  const countUp = el => {
-    const target = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), t0 = performance.now(), dur = 1800;
-    const step = now => {
-      const p = Math.min((now - t0) / dur, 1), e = 1 - Math.pow(1 - p, 4);
-      el.textContent = (target * e).toFixed(dec);
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
+  // reveal on scroll
   const io = new IntersectionObserver(entries => entries.forEach(en => {
     if (!en.isIntersecting) return;
     en.target.classList.add('in');
-    en.target.querySelectorAll('[data-count]').forEach(countUp);
     io.unobserve(en.target);
   }), {threshold:.18, rootMargin:'0px 0px -40px 0px'});
   // "what we won't do": split each sentence into words, so the strike runs word by word at a steady pace (small screens only)
