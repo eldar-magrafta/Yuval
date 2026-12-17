@@ -369,10 +369,21 @@ footer{padding:clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);border-top:var(--st
   .reel-card .play{width:36px;height:36px;bottom:.7rem;right:.7rem}
   .reel-card .play svg{width:15px;height:15px}
 }
-/* contact, two-column layout: keep the form clear of the headline ending that overlaps the box */
+/* contact on desktop (reference: im77.jpg): the headline is 4 even lines on the right, the orange box on the left is
+   exactly as tall as it, and the photo-shoot note sits under the headline with an orange bar */
 @media (min-width:901px){
-  .cx-box{min-height:calc(var(--fs)*3.7)}                              /* box stays tall enough after the form is sent */
-  .form-status{padding-inline-start:calc(var(--fs)*1.75 - 1.4rem)}     /* messages sit to the left of "לם." */
+  .cx{--fs:min(9.47vw,127px);grid-template-columns:minmax(0,1fr) 46%;grid-template-areas:"big form" "line form" "shoot form";grid-template-rows:auto auto 1fr;column-gap:0}
+  .cx-low{display:contents}
+  .cx-big,.cx-line{line-height:.955}
+  .cx-big{padding-top:0;margin-top:-.18em}                /* lifts the letters so their tops meet the top of the box */
+  .cx-line{grid-area:line;margin-top:0;white-space:normal}
+  .cx-box{min-height:calc(var(--fs)*3.52);padding-bottom:2rem}   /* from the top of the first line to the bottom of the last */
+  .form-status:empty{min-height:0;margin-top:-1.3rem}     /* no empty gap under the button until there is a message */
+  .shoot{
+    grid-area:shoot;justify-self:start;max-width:calc(21.4em + 1.1rem + 4px);margin-top:.8rem;padding:0;padding-inline-start:1.1rem;
+    border-inline-start:4px solid var(--acc);font-size:clamp(1rem,1.32vw,1.19rem);line-height:1.6;
+  }
+  .shoot a{font-size:inherit;font-weight:700;margin-top:.4rem;background-size:100% 2px}
 }
 @media (max-width:1024px){
   .pillars{grid-template-columns:repeat(2,1fr)}
@@ -638,7 +649,7 @@ fbq('track', 'PageView');
         <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         <div class="thanks">
           <h3>תודה! קיבלתי.</h3>
-          <p>אחזור אליכם בהקדם. בינתיים, תתחילו לחשוב איזה חיה הייתה מייצגת את המותג שלכם.</p>
+          <p>נדבר בקרוב.</p>
         </div>
       </form>
       </div>
