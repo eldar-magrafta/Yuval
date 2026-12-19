@@ -512,19 +512,21 @@ fbq('track', 'PageView');
 </section>
 
 <!-- ================= REEL (scrolling content) ================= -->
-<!-- Videos are from the "לחם ושעשועים" AI page (copied from the main site).
-     Click a video card to turn its sound on/off.
-     poster = first frame of each video: phones load no picture from a video until it plays, so without it the card is grey. -->
+<!-- Videos are from the "לחם ושעשועים" AI page (copied from the main site). Each card uses 3 files:
+     teasers/NAME.mp4 = the first 8 seconds, small (what the carousel plays, muted)
+     NAME.mp4         = the whole ad, loaded only when the visitor taps for sound
+     posters/NAME.jpg = its first frame, shown until the video plays (phones show nothing from a video until it plays)
+     Click a video card to turn its sound on/off. -->
 <section class="reel" id="reel" aria-label="דוגמאות עבודה">
   <div class="reel-track" id="reelTrack">
-    <div class="reel-card is-video"><video src="assets/video/imposters.mp4" poster="assets/video/posters/imposters.jpg" muted loop playsinline preload="none"></video><button class="play" type="button" aria-label="הפעלת סאונד"><svg viewBox="0 0 24 24" class="ico-muted"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg viewBox="0 0 24 24" class="ico-sound"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
-    <div class="reel-card is-video"><video src="assets/video/misha.mp4" poster="assets/video/posters/misha.jpg" muted loop playsinline preload="none"></video><button class="play" type="button" aria-label="הפעלת סאונד"><svg viewBox="0 0 24 24" class="ico-muted"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg viewBox="0 0 24 24" class="ico-sound"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
-    <div class="reel-card is-video"><video src="assets/video/dogs.mp4" poster="assets/video/posters/dogs.jpg" muted loop playsinline preload="none"></video><button class="play" type="button" aria-label="הפעלת סאונד"><svg viewBox="0 0 24 24" class="ico-muted"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg viewBox="0 0 24 24" class="ico-sound"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
-    <div class="reel-card is-video"><video src="assets/video/shefa.mp4" poster="assets/video/posters/shefa.jpg" muted loop playsinline preload="none"></video><button class="play" type="button" aria-label="הפעלת סאונד"><svg viewBox="0 0 24 24" class="ico-muted"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg viewBox="0 0 24 24" class="ico-sound"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
-    <div class="reel-card is-video"><video src="assets/video/petcheap-dogs.mp4" poster="assets/video/posters/petcheap-dogs.jpg" muted loop playsinline preload="none"></video><button class="play" type="button" aria-label="הפעלת סאונד"><svg viewBox="0 0 24 24" class="ico-muted"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg viewBox="0 0 24 24" class="ico-sound"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
-    <div class="reel-card is-video"><video src="assets/video/cats.mp4" poster="assets/video/posters/cats.jpg" muted loop playsinline preload="none"></video><button class="play" type="button" aria-label="הפעלת סאונד"><svg viewBox="0 0 24 24" class="ico-muted"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg viewBox="0 0 24 24" class="ico-sound"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
-    <div class="reel-card is-video"><video src="assets/video/spa.mp4" poster="assets/video/posters/spa.jpg" muted loop playsinline preload="none"></video><button class="play" type="button" aria-label="הפעלת סאונד"><svg viewBox="0 0 24 24" class="ico-muted"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg viewBox="0 0 24 24" class="ico-sound"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
-    <div class="reel-card is-video"><video src="assets/video/layster.mp4" poster="assets/video/posters/layster.jpg" muted loop playsinline preload="none"></video><button class="play" type="button" aria-label="הפעלת סאונד"><svg viewBox="0 0 24 24" class="ico-muted"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg viewBox="0 0 24 24" class="ico-sound"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+    <div class="reel-card is-video"><video src="assets/video/teasers/imposters.mp4" data-full="assets/video/imposters.mp4" data-poster="assets/video/posters/imposters.jpg" muted loop playsinline preload="none"></video><button class="play" type="button" aria-label="הפעלת סאונד"><svg viewBox="0 0 24 24" class="ico-muted"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg viewBox="0 0 24 24" class="ico-sound"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+    <div class="reel-card is-video"><video src="assets/video/teasers/misha.mp4" data-full="assets/video/misha.mp4" data-poster="assets/video/posters/misha.jpg" muted loop playsinline preload="none"></video><button class="play" type="button" aria-label="הפעלת סאונד"><svg viewBox="0 0 24 24" class="ico-muted"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg viewBox="0 0 24 24" class="ico-sound"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+    <div class="reel-card is-video"><video src="assets/video/teasers/dogs.mp4" data-full="assets/video/dogs.mp4" data-poster="assets/video/posters/dogs.jpg" muted loop playsinline preload="none"></video><button class="play" type="button" aria-label="הפעלת סאונד"><svg viewBox="0 0 24 24" class="ico-muted"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg viewBox="0 0 24 24" class="ico-sound"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+    <div class="reel-card is-video"><video src="assets/video/teasers/shefa.mp4" data-full="assets/video/shefa.mp4" data-poster="assets/video/posters/shefa.jpg" muted loop playsinline preload="none"></video><button class="play" type="button" aria-label="הפעלת סאונד"><svg viewBox="0 0 24 24" class="ico-muted"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg viewBox="0 0 24 24" class="ico-sound"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+    <div class="reel-card is-video"><video src="assets/video/teasers/petcheap-dogs.mp4" data-full="assets/video/petcheap-dogs.mp4" data-poster="assets/video/posters/petcheap-dogs.jpg" muted loop playsinline preload="none"></video><button class="play" type="button" aria-label="הפעלת סאונד"><svg viewBox="0 0 24 24" class="ico-muted"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg viewBox="0 0 24 24" class="ico-sound"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+    <div class="reel-card is-video"><video src="assets/video/teasers/cats.mp4" data-full="assets/video/cats.mp4" data-poster="assets/video/posters/cats.jpg" muted loop playsinline preload="none"></video><button class="play" type="button" aria-label="הפעלת סאונד"><svg viewBox="0 0 24 24" class="ico-muted"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg viewBox="0 0 24 24" class="ico-sound"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+    <div class="reel-card is-video"><video src="assets/video/teasers/spa.mp4" data-full="assets/video/spa.mp4" data-poster="assets/video/posters/spa.jpg" muted loop playsinline preload="none"></video><button class="play" type="button" aria-label="הפעלת סאונד"><svg viewBox="0 0 24 24" class="ico-muted"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg viewBox="0 0 24 24" class="ico-sound"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+    <div class="reel-card is-video"><video src="assets/video/teasers/layster.mp4" data-full="assets/video/layster.mp4" data-poster="assets/video/posters/layster.jpg" muted loop playsinline preload="none"></video><button class="play" type="button" aria-label="הפעלת סאונד"><svg viewBox="0 0 24 24" class="ico-muted"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg viewBox="0 0 24 24" class="ico-sound"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
   </div>
 </section>
 
@@ -706,13 +708,14 @@ end of hidden pillars section -->
 </footer>
 
 
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>   <!-- defer: loads in the background, the carousel starts without waiting for it -->
 <script>
 (() => {
   // ---------- video carousel ----------
   // Every .reel-card sits on a ring; only the one in the middle (p=0) plays.
   // To keep phones smooth, only TWO videos are ever connected to their file: the one playing and the next in line.
   // All the others show just their still image (the card background), so they download nothing.
+  // The carousel plays a short teaser of each ad; the whole ad is loaded only when the visitor taps for sound.
   // To add a video, just add another .reel-card in the HTML - no change needed here.
   const reel = document.getElementById('reel');
   const track = document.getElementById('reelTrack');
@@ -722,18 +725,33 @@ end of hidden pillars section -->
   const PLAY_SECONDS = 7;       // how long each video plays (muted) before the next one comes in
   const READY_GRACE = 4000;     // after that, wait up to this many ms for the next video to be ready to play
   const STUCK_MS = 10000;       // a video that makes no progress for this long is skipped
-  let active = 0, soundOn = false, inView = false, started = false, dueAt = 0, timer;
+  const desktop = matchMedia('(min-width:901px)');
+  let active = 0, soundOn = false, inView = false, started = false, blocked = false, dueAt = 0, timer;
 
-  vids.forEach((v, i) => {
+  vids.forEach(v => {
     v.dataset.src = v.getAttribute('src');
     v.autoplay = false; v.muted = true; v.loop = true; v.preload = 'auto';
-    cards[i].style.backgroundImage = `url("${v.poster}")`;
   });
+  // still images load only for cards that are on screen or next in line (phones show just 3 cards)
+  const showPoster = i => { if (!cards[i].style.backgroundImage) cards[i].style.backgroundImage = `url("${vids[i].dataset.poster}")`; };
+  // sound on: swap the teaser for the whole ad, from the same moment (the current picture stays up while it loads)
+  const isFull = i => (vids[i].getAttribute('src') || '').startsWith(vids[i].dataset.full);
+  const useFull = (i, t) => {
+    const v = vids[i], c = cards[i];
+    if (isFull(i)) return;
+    if (v.readyState >= 2) try {
+      const k = document.createElement('canvas');
+      k.width = v.videoWidth; k.height = v.videoHeight; k.getContext('2d').drawImage(v, 0, 0);
+      c.style.backgroundImage = `url("${k.toDataURL('image/jpeg', .85)}")`; c.dataset.frozen = 1;
+    } catch (e) {}
+    v.src = v.dataset.full + (t ? '#t=' + t.toFixed(2) : '');
+  };
   const ringPos = i => ((i - active + N + half) % N) - half;
   const attach = i => { const v = vids[i]; if (!v.getAttribute('src')) v.src = v.dataset.src; };
   const detach = i => {             // disconnect the file = stop downloading it (the card keeps its still image)
     const v = vids[i];
     cards[i].classList.remove('live'); delete v.dataset.warm;
+    if (cards[i].dataset.frozen) { cards[i].style.backgroundImage = ''; delete cards[i].dataset.frozen; }
     if (v.getAttribute('src')) { v.pause(); v.removeAttribute('src'); v.load(); }
   };
   // skip ahead if the playing video gets stuck (only while the carousel is on screen)
@@ -743,12 +761,13 @@ end of hidden pillars section -->
   const playActive = () => {
     if (!inView || document.hidden) return;
     const i = active, v = vids[i];
+    if (soundOn) useFull(i, 0);
     v.muted = !soundOn;
     v.play().catch(err => {
       if (i !== active || err.name !== 'NotAllowedError') return;
       if (!v.muted) {               // the browser refused sound without a fresh tap: play muted and show the muted icon
         soundOn = false; setSoundIcon(); playActive();
-      } else watchdog(PLAY_SECONDS * 1000);   // videos may not start by themselves (e.g. iPhone Low Power Mode): show the still images in turn
+      } else { blocked = true; watchdog(PLAY_SECONDS * 1000); }   // videos may not start by themselves (e.g. iPhone Low Power Mode): show the still images in turn
     });
   };
   // iPhone ignores "preload", so it would only start downloading the next video when its turn comes.
@@ -770,6 +789,7 @@ end of hidden pillars section -->
       }
       c.dataset.p = p;
       if (i === active || i === next) attach(i); else detach(i);
+      if (Math.abs(p) <= (desktop.matches ? 3 : 2)) showPoster(i);
       if (i !== active) { vids[i].pause(); vids[i].muted = true; }
     });
     setSoundIcon();
@@ -811,7 +831,8 @@ end of hidden pillars section -->
     const i = cards.indexOf(card);
     if (i === active) {
       soundOn = !soundOn; vids[i].muted = !soundOn; setSoundIcon();
-      if (vids[i].paused) playActive();               // e.g. it could not start by itself: this tap starts it
+      if (soundOn && !isFull(i)) { useFull(i, vids[i].currentTime); playActive(); }   // switch to the whole ad
+      else if (vids[i].paused) playActive();          // e.g. it could not start by itself: this tap starts it
     } else advance(i);
   });
   // phones: swipe left/right to move between videos
@@ -871,6 +892,21 @@ end of hidden pillars section -->
     nopeVids.forEach(v => { nearIo.observe(v); nopeIo.observe(v); });
   }
 
+
+  // some phones don't let videos start by themselves (iPhone Low Power Mode): the first tap anywhere unlocks them all
+  const unlock = () => {
+    if (!blocked) return;
+    blocked = false;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const onScreen = v => { const b = v.getBoundingClientRect(); return b.bottom > 0 && b.top < innerHeight; };
+    [...vids, ...(calm ? [] : document.querySelectorAll('.nope-vid video'))].forEach(v => {
+      if (v === vids[active] || (!vids.includes(v) && onScreen(v))) { v.play().catch(() => {}); return; }
+      v.muted = true; const pr = v.play(); v.pause(); if (pr) pr.catch(() => {});   // started once by a tap = allowed to start by itself later
+    });
+    watchdog(STUCK_MS); playActive();
+  };
+  addEventListener('touchend', unlock, {passive:true});
+  addEventListener('click', unlock);
 
   // lead form -> emailed via EmailJS (same account/template as theideagirl.studio/contact.html).
   // The template expects two fields: {name} and {contact}, so all the details are packed into "contact".
