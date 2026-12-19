@@ -614,9 +614,9 @@ end of hidden pillars section -->
   <div class="wrap">
     <h2 class="rv d1">מה <span class="acc">לא</span> נעשה ביחד!</h2>
     <ul class="nope-list">
-      <li class="rv strike"><span>משקפי שמש מרחפים במדבר לצלילי מוזיקה דרמטית.</span><div class="nope-vid"><video src="assets/nope/hf_20261217_153515_5398039e-b69a-4f5b-b12a-dfcff07fc5a7.mp4" width="854" height="480" muted loop playsinline preload="metadata" aria-hidden="true"></video></div></li>
-      <li class="rv strike"><span>בקבוק בושם שמתפוצץ לתוך אוקיינוס.</span><div class="nope-vid"><video src="assets/nope/hf_20261217_151124_f22f992d-c081-4cbf-bc87-ee51640f1f04.mp4" width="854" height="480" muted loop playsinline preload="metadata" aria-hidden="true"></video></div></li>
-      <li class="rv strike"><span>מוצר שמסתובב סביב עצמו במשך 30 שניות.</span><div class="nope-vid"><video src="assets/nope/hf_20261217_151551_20c5c5d6-6d70-4edf-84d4-df5c8823e136.mp4" width="854" height="480" muted loop playsinline preload="metadata" aria-hidden="true"></video></div></li>
+      <li class="rv strike"><span>משקפי שמש מרחפים במדבר לצלילי מוזיקה דרמטית.</span><div class="nope-vid"><video src="assets/nope/glasses.mp4" poster="assets/nope/glasses.jpg" width="640" height="360" muted loop playsinline preload="none" aria-hidden="true"></video></div></li>
+      <li class="rv strike"><span>בקבוק בושם שמתפוצץ לתוך אוקיינוס.</span><div class="nope-vid"><video src="assets/nope/perfume.mp4" poster="assets/nope/perfume.jpg" width="640" height="360" muted loop playsinline preload="none" aria-hidden="true"></video></div></li>
+      <li class="rv strike"><span>מוצר שמסתובב סביב עצמו במשך 30 שניות.</span><div class="nope-vid"><video src="assets/nope/jar.mp4" poster="assets/nope/jar.jpg" width="640" height="360" muted loop playsinline preload="none" aria-hidden="true"></video></div></li>
     </ul>
     <p class="because rv">לא כי אני לא יכולה לעשות את זה, אלא כי <span class="acc">מגיע לקהל הרבה יותר מזה.</span></p>
   </div>
@@ -856,12 +856,19 @@ end of hidden pillars section -->
   small.addEventListener('change', e => { if (e.matches) strikeWords(); });   // e.g. a tablet being rotated
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
-  // "what we won't do" videos: play only while on screen (and stay still for visitors who ask for less motion)
+  // "what we won't do" videos: each shows its still image (poster) until it plays, so nothing is ever an empty box -
+  // iPhones never load a video's first frame by themselves, and Reduce Motion / Low Power Mode keep it still.
+  // Start downloading only when the section is about to scroll into view; play only while on screen.
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const nopeVids = document.querySelectorAll('.nope-vid video');
+    const nearIo = new IntersectionObserver(entries => entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      en.target.preload = 'auto'; nearIo.unobserve(en.target);
+    }), {rootMargin:'0px 0px 600px 0px'});
     const nopeIo = new IntersectionObserver(entries => entries.forEach(en => {
       if (en.isIntersecting) en.target.play().catch(() => {}); else en.target.pause();
     }), {threshold:.25});
-    document.querySelectorAll('.nope-vid video').forEach(v => nopeIo.observe(v));
+    nopeVids.forEach(v => { nearIo.observe(v); nopeIo.observe(v); });
   }
 
 
