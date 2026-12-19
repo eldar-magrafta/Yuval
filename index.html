@@ -83,7 +83,12 @@ Promise.all(imgs.map(function(i){return i.decode?i.decode().catch(function(){}):
         <p class="role-big">בינה אנושית<span class="role-big-dot">.</span></p>
         <p>מסתבר שזה עדיין עובד מעולה.</p>
       </div>
-      <canvas class="hero-bg-video" data-alpha-video="media/yuval-no-bg-stacked.mp4" style="height:auto;flex-shrink:0"></canvas>
+      <!-- animated see-through image: plays by itself on every browser (also iPhone Low Power Mode), no script needed.
+           Visitors who ask for less motion get the still first frame. -->
+      <picture>
+        <source srcset="media/yuval-no-bg-still.webp" media="(prefers-reduced-motion: reduce)">
+        <img class="hero-bg-video" src="media/yuval-no-bg.webp" alt="" width="600" height="800" fetchpriority="high" style="height:auto;flex-shrink:0">
+      </picture>
     </div>
   </section>
 
@@ -157,6 +162,6 @@ Promise.all(imgs.map(function(i){return i.decode?i.decode().catch(function(){}):
   </div>
 </section>
 
-<script src="js/anim.js?v=7"></script>
+<script src="js/anim.js?v=8"></script>
 </body>
 </html>

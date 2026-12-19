@@ -126,98 +126,6 @@
   }
 
   // ---------------------------------------------------------
-  // Alpha-transparent video via canvas - works on every browser
-  // including Safari, because the source video has NO real alpha
-  // channel (Safari can't play those anyway). The clip is
-  // exported as one ordinary video: the color frame stacked on
-  // top of a grayscale alpha-matte frame (white = opaque, black =
-  // transparent). Each frame we draw the color half normally,
-  // then use the matte half's brightness as the alpha channel
-  // before painting the canvas - so the canvas ends up genuinely
-  // transparent.
-  // ---------------------------------------------------------
-  function initAlphaVideoCanvases() {
-    var canvases = document.querySelectorAll('canvas[data-alpha-video]');
-    var intro = document.querySelector('.intro');
-    var curtainLifting = new Promise(function (resolve) {
-      if (!intro || getComputedStyle(intro).display === 'none') return resolve(); // no curtain this visit
-      // already lifting by the time this script ran (slow connection)?
-      var running = intro.getAnimations ? intro.getAnimations().filter(function (a) {
-        return a.animationName === 'introOut' && a.currentTime >= 2550;
-      }) : [];
-      if (running.length) return resolve();
-      intro.addEventListener('animationstart', function (e) {
-        if (e.animationName === 'introOut') resolve();
-      });
-      setTimeout(resolve, 5000);
-    });
-    canvases.forEach(function (canvas) {
-      var src = canvas.getAttribute('data-alpha-video');
-      var video = document.createElement('video');
-      video.src = src;
-      video.muted = true;
-      video.loop = true;
-      video.playsInline = true;
-      video.autoplay = true;
-      video.style.position = 'fixed';
-      video.style.top = '0';
-      video.style.left = '0';
-      video.style.width = '1px';
-      video.style.height = '1px';
-      video.style.opacity = '0';
-      video.style.overflow = 'hidden';
-      video.style.pointerEvents = 'none';
-      video.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(video);
-
-      var ctx = canvas.getContext('2d', { willReadFrequently: true });
-      var matte = document.createElement('canvas');
-      var matteCtx = matte.getContext('2d', { willReadFrequently: true });
-      var w = 0, h = 0, running = false;
-
-      function size() {
-        var rect = canvas.getBoundingClientRect();
-        var dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = Math.max(1, Math.round((rect.width || 240) * dpr));
-        h = Math.max(1, Math.round((rect.width || 240) * dpr * (video.videoHeight / 2) / video.videoWidth));
-        canvas.width = w; canvas.height = h;
-        matte.width = w; matte.height = h;
-      }
-
-      function draw() {
-        if (!running) return;
-        var vw = video.videoWidth, vh = video.videoHeight / 2;
-        ctx.drawImage(video, 0, 0, vw, vh, 0, 0, w, h);
-        var frame = ctx.getImageData(0, 0, w, h);
-        matteCtx.drawImage(video, 0, vh, vw, vh, 0, 0, w, h);
-        var alpha = matteCtx.getImageData(0, 0, w, h);
-        var d = frame.data, a = alpha.data;
-        for (var i = 3; i < d.length; i += 4) d[i] = a[i - 3];
-        ctx.putImageData(frame, 0, 0);
-        if ('requestVideoFrameCallback' in video) video.requestVideoFrameCallback(draw);
-        else requestAnimationFrame(draw);
-      }
-
-      video.addEventListener('loadedmetadata', function () {
-        size();
-        video.play().catch(function () {});
-      });
-      // While the intro curtain covers the page, nobody can see this canvas -
-      // skip the per-pixel work so the curtain's own animation gets the CPU.
-      // Drawing starts as soon as the curtain begins to lift (or after 5s as
-      // a safety net), so the character is already there when revealed.
-      video.addEventListener('play', function () {
-        curtainLifting.then(function () {
-          if (video.paused) return;
-          running = true; draw();
-        });
-      });
-      video.addEventListener('pause', function () { running = false; });
-      window.addEventListener('resize', size);
-    });
-  }
-
-  // ---------------------------------------------------------
   // Mark the nav link for the page you're on with
   // aria-current="page" - screen readers announce it ("current
   // page"), and the stylesheet uses it to highlight that link.
@@ -821,7 +729,6 @@
     initContextualBackLink();
     initCardTilt();
     initGridVideoFadeIn();
-    initAlphaVideoCanvases();
     initActiveNav();
     initMobileNavToggle();
     initGridVideoAutoplay();
