@@ -109,6 +109,10 @@ header .btn{padding:.72rem 1.45rem;font-size:.86rem}
   opacity:0;animation:fade 1.4s .95s var(--ease) forwards;
 }
 @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* WhatsApp button under the subtitle; fades in just after it */
+.hero-wa{margin-top:1.8rem;opacity:0;animation:fade 1.4s 1.15s var(--ease) forwards}
+.hero-wa svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.btn.hero-wa:hover svg{transform:none}
 
 /* ---------- reel: phone-frame portfolio ring ---------- */
 .reel{padding:.75rem 0 clamp(.5rem,1vw,.75rem);overflow:hidden}
@@ -256,8 +260,7 @@ header .btn{padding:.72rem 1.45rem;font-size:.86rem}
 .nope .because .acc{font-weight:700}
 
 /* ---------- proof: headline beside the Instagram graph ---------- */
-.nope{padding-bottom:clamp(1rem,2vw,1.5rem)}
-.proof{padding-top:clamp(1rem,2vw,1.5rem)}
+.proof{padding-top:clamp(1rem,2vw,1.5rem)}   /* sits right under the video carousel */
 /* headline sits level with the top of the tall graph (centering it left a big empty gap above it) */
 .proof-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(2rem,6vw,6rem);align-items:start}
 .proof-head{position:relative}
@@ -464,7 +467,7 @@ footer{padding:clamp(2.5rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);border-top:var(--st
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .hero h1 .line > span,.hero p,.rv{opacity:1;transform:none}
+  .hero h1 .line > span,.hero p,.hero-wa,.rv{opacity:1;transform:none}
   .hero-rule{transform:none}
 }
 </style>
@@ -502,6 +505,9 @@ fbq('track', 'PageView');
     </h1>
     <span class="hero-rule" aria-hidden="true"></span>
     <p>פרסומות ותוכן מבוססי AI לעסקים וחברות עם חוש הומור</p>
+    <a href="https://wa.me/972524748456" class="btn hero-wa" target="_blank" rel="noopener">דברו איתי בוואטסאפ
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2L9 9.5z"/></svg>
+    </a>
   </div>
 </section>
 
@@ -522,6 +528,19 @@ fbq('track', 'PageView');
   </div>
 </section>
 
+<!-- ================= PROOF ================= -->
+<!-- Numbers come from the "לחם ושעשועים" page on theideagirl.studio. Update them here when they grow. -->
+<section class="proof">
+  <div class="wrap proof-grid">
+    <div>
+    <div class="proof-head">
+      <h2 class="rv d1">הדמויות מומצאות,<br><span class="hl">המספרים אמיתיים.</span></h2>
+    </div>
+    </div>
+    <div class="graph-wrap"><div class="graph rv d2"><img src="assets/graph.jpg" alt="גרף צפיות באינסטגרם" loading="lazy"></div></div>
+  </div>
+</section>
+
 <!-- ================= WHY ================= -->
 <section class="why">
   <div class="wrap">
@@ -529,25 +548,8 @@ fbq('track', 'PageView');
   </div>
 </section>
 
-<!-- ================= ABOUT ================= -->
-<section class="about">
-  <div class="wrap">
-    <div class="about-text">
-      <h2 class="rv d1">אני <span class="hl">יובל</span>,</h2>
-      <p class="lead rv d1">אשת קריאייטיב, קופירייטרית ובמאית.</p>
-      <p class="rv d2">אני אוהבת תובנות אנושיות, רעיונות מופרעים ופרסומות שלא מרגישות כמו עונש.</p>
-      <p class="rv d2">בשבילי, AI הוא הזדמנות לקחת את הדברים שאני הכי אוהבת לעשות - לכתוב, להצחיק, לביים, לספר סיפורים ולהוציא אותם לפועל.</p>
-      <p class="then rv d3">ועכשיו אנחנו יכולים לעשות את זה ביחד.</p>
-    </div>
-    <div class="portrait rv d2">
-      <div class="portrait-frame">
-        <img src="assets/yuval.jpg" alt="יובל מגרפטה" loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ================= PILLARS (cubes) ================= -->
+<!-- hidden for now: remove this comment line and the closing one below to bring the section back
 <section class="pillars-sec">
   <div class="wrap">
     <div class="pillars-head">
@@ -590,6 +592,7 @@ fbq('track', 'PageView');
     </div>
   </div>
 </section>
+end of hidden pillars section -->
 
 <!-- ================= SERVICES ================= -->
 <section class="services">
@@ -619,16 +622,20 @@ fbq('track', 'PageView');
   </div>
 </section>
 
-<!-- ================= PROOF ================= -->
-<!-- Numbers come from the "לחם ושעשועים" page on theideagirl.studio. Update them here when they grow. -->
-<section class="proof">
-  <div class="wrap proof-grid">
-    <div>
-    <div class="proof-head">
-      <h2 class="rv d1">הדמויות מומצאות,<br><span class="hl">המספרים אמיתיים.</span></h2>
+<!-- ================= ABOUT ================= -->
+<section class="about">
+  <div class="wrap">
+    <div class="about-text">
+      <h2 class="rv d1">אני <span class="hl">יובל</span>,</h2>
+      <p class="lead rv d1">אשת קריאייטיב, קופירייטרית ובמאית.</p>
+      <p class="rv d2">אני אוהבת תובנות אנושיות, רעיונות מופרעים ופרסומות שלא מרגישות כמו עונש.</p>
+      <p class="rv d2">בשבילי, AI הוא הזדמנות לקחת את הדברים שאני הכי אוהבת לעשות - לכתוב, להצחיק, לביים, לספר סיפורים ולהוציא אותם לפועל.</p>
     </div>
+    <div class="portrait rv d2">
+      <div class="portrait-frame">
+        <img src="assets/yuval.jpg" alt="יובל מגרפטה" loading="lazy">
+      </div>
     </div>
-    <div class="graph-wrap"><div class="graph rv d2"><img src="assets/graph.jpg" alt="גרף צפיות באינסטגרם" loading="lazy"></div></div>
   </div>
 </section>
 
